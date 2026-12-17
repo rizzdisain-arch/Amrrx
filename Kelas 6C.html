@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kelas 6C</title>
+<meta name="claude:search" content="Situs kelas 6C SD Islam Almaarif 01 bergaya liquid glass: kaca transparan dengan latar warna lembut yang bergerak pelan. Berisi jadwal pelajaran per hari, pengurus kelas, dan daftar siswa. Mirip halaman profil kelas yang elegan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#e8eef2; --ink:#16232e; --muted:#4f606c; --accent:#2c6b7a;
+  --glass:rgba(255,255,255,.42); --glass-strong:rgba(255,255,255,.62); --edge:rgba(255,255,255,.75); --shade:rgba(30,60,80,.14);
+  --b1:#86b9c9; --b2:#bcaedb; --b3:#ecd2b0;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1218; --ink:#eaf1f4; --muted:#9fb1bb; --accent:#8fcad8;
+    --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.13); --edge:rgba(255,255,255,.2); --shade:rgba(0,0,0,.4);
+    --b1:#1f5f73; --b2:#4a3f80; --b3:#7a5a3a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1218; --ink:#eaf1f4; --muted:#9fb1bb; --accent:#8fcad8;
+  --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.13); --edge:rgba(255,255,255,.2); --shade:rgba(0,0,0,.4);
+  --b1:#1f5f73; --b2:#4a3f80; --b3:#7a5a3a; color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* Latar cairan */
+.liquid{position:fixed;inset:0;z-index:-1;overflow:hidden;contain:strict;pointer-events:none}
+.liquid i{position:absolute;border-radius:50%;opacity:.9;will-change:transform;animation:drift 30s ease-in-out infinite alternate}
+.liquid i:nth-child(1){width:70vmax;height:70vmax;background:radial-gradient(circle,var(--b1) 0,transparent 68%);top:-22%;left:-20%}
+.liquid i:nth-child(2){width:60vmax;height:60vmax;background:radial-gradient(circle,var(--b2) 0,transparent 68%);top:28%;right:-24%;animation-duration:36s}
+.liquid i:nth-child(3){width:54vmax;height:54vmax;background:radial-gradient(circle,var(--b3) 0,transparent 68%);bottom:-24%;left:14%;animation-duration:42s}
+@keyframes drift{to{transform:translate3d(8vmax,-6vmax,0) scale(1.15)}}
+
+/* Kaca */
+.glass{
+  background:linear-gradient(135deg,var(--glass-strong),var(--glass));
+  backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+  border:1px solid var(--edge);border-radius:28px;
+  box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 50px -18px var(--shade);
+}
+
+/* Navigasi */
+nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:2px;padding:6px;border-radius:999px;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a,nav button{color:var(--ink);text-decoration:none;font:500 14px var(--sans);padding:8px 14px;border-radius:999px;white-space:nowrap;background:none;border:0;cursor:pointer;transition:background .25s}
+nav a:hover,nav button:hover{background:var(--glass-strong)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+main{max-width:980px;margin:0 auto;padding:0 20px 40px}
+section{padding:56px 0 8px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:56ch}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;place-items:center;padding:96px 0 40px}
+.lens{position:relative;width:min(100%,640px);padding:clamp(34px,7vw,64px);text-align:center;overflow:hidden}
+.lens::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.5),transparent 60%);pointer-events:none;opacity:.7}
+.lens>*{position:relative}
+.hero h1{font-size:clamp(110px,26vw,210px);font-weight:500;line-height:.85;margin:0 0 10px}
+.hero p{margin:0 auto;max-width:40ch;color:var(--muted)}
+.hero .name{font:600 17px var(--sans);color:var(--ink);margin-top:20px}
+
+/* Pengumuman */
+.news{display:grid;gap:14px}
+.card{padding:22px 24px}
+.card h3{font-size:25px;margin-bottom:4px}
+.card p{margin:0;color:var(--muted)}
+.card time{font-size:13px;color:var(--accent);font-weight:600}
+
+/* Jadwal */
+.tabs{display:inline-flex;gap:2px;padding:5px;border-radius:999px;margin-bottom:16px;max-width:100%;overflow-x:auto}
+.tabs button{font:500 14px var(--sans);color:var(--ink);background:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .3s,box-shadow .3s}
+.tabs button[aria-selected="true"]{background:var(--glass-strong);box-shadow:inset 0 1px 0 var(--edge),0 4px 14px -6px var(--shade)}
+.sched{padding:8px 24px}
+.row{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--edge)}
+.row:last-child{border:0}
+.row.sp{color:var(--muted);font-style:italic;padding:10px 0}
+.row b{min-width:104px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* Pengurus & piket */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.role{padding:20px 22px}
+.role small{display:block;color:var(--muted);font-size:14px}
+.role strong{font:600 24px var(--serif)}
+.piket{padding:8px 24px}
+
+/* Siswa */
+.roster{columns:3 190px;column-gap:28px;padding:22px 26px;margin:0;list-style:none;counter-reset:n}
+.roster li{break-inside:avoid;padding:5px 0;counter-increment:n}
+.roster li::before{content:counter(n);display:inline-block;width:2em;color:var(--accent);font-weight:600;font-size:14px}
+
+.motto{text-align:center;padding:72px 0 24px}
+.motto p{font:500 clamp(26px,5vw,40px)/1.2 var(--serif);max-width:20ch;margin:0 auto}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 0 28px}
+
+.card time{display:block}
+.btn{margin-top:18px;font:600 15px var(--sans);color:var(--ink);padding:12px 24px;border-radius:999px;border:1px solid var(--edge);background:linear-gradient(135deg,var(--glass-strong),var(--glass));box-shadow:inset 0 1px 0 var(--edge);cursor:pointer;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.ar{font:500 clamp(26px,5vw,34px)/2 "Scheherazade New","Geeza Pro","Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl;text-align:right;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:13px 18px;border-radius:16px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:inherit;cursor:pointer;transition:background .25s,border-color .25s}
+.opt:hover{background:var(--glass-strong)}
+.opt.ok{border-color:#4a9a7a;background:rgba(74,154,122,.28)}
+.opt.no{border-color:#c0675f;background:rgba(192,103,95,.25)}
+.cnt{color:var(--accent);font-weight:600;font-size:13px}
+.pick{text-align:center}
+.pilih{font:600 clamp(32px,7vw,52px)/1.1 var(--serif);padding:14px 0;transition:color .3s}
+.pilih.done{color:var(--accent)}
+.motto .btn{margin-top:26px}
+.credit{max-width:560px;margin:40px auto 18px;padding:28px 30px;text-align:center}
+.credit small{display:block;color:var(--muted);font-size:14px}
+.credit strong{display:block;font:600 clamp(24px,4.5vw,30px)/1.15 var(--serif);margin:6px 0 14px}
+.credit p{margin:0;font:500 19px/1.5 var(--serif);font-style:italic;color:var(--accent)}
+.row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.row2 .btn{margin-top:14px;padding:10px 20px}
+@media (max-width:560px){.row{flex-direction:column;gap:0}.row b{min-width:0}}
+@media (prefers-reduced-motion:reduce){.liquid i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="liquid" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="glass" aria-label="Navigasi">
+  <a href="#jadwal">Jadwal</a>
+  <a href="#pengurus">Pengurus</a>
+  <a href="#tertib">Tata tertib</a>
+  <a href="#doa">Doa</a>
+  <a href="#kuis">Kuis</a>
+  <a href="#timer">Timer</a>
+  <button id="tema" type="button" aria-label="Ganti tema terang atau gelap">Tema</button>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="glass lens" id="lens">
+      <h1>6C</h1>
+      <p>Belajar dengan tenang, tumbuh bersama, dan saling menjaga.</p>
+      <div class="name" id="sekolah"></div>
+    </div>
+  </header>
+
+  <section id="jadwal">
+    <h2>Jadwal pelajaran</h2>
+    <p class="sub">Pilih hari untuk melihat urutan mata pelajaran.</p>
+    <div class="glass tabs" id="tabs" role="tablist"></div>
+    <div class="glass sched" id="sched" role="tabpanel"></div>
+    <div class="glass card" id="besok" style="margin-top:14px"></div>
+  </section>
+
+  <section id="pengurus">
+    <h2>Pengurus kelas</h2>
+    <p class="sub">Yang membantu kelas berjalan rapi setiap hari.</p>
+    <div class="grid" id="roles"></div>
+  </section>
+
+  <section id="tertib">
+    <h2>Tata tertib kelas</h2>
+    <p class="sub">Kesepakatan sederhana agar kelas nyaman untuk semua.</p>
+    <div class="grid" id="tertibList" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+  </section>
+
+  <section id="doa">
+    <h2>Doa harian</h2>
+    <p class="sub">Dibaca bersama sebelum belajar dan sebelum makan.</p>
+    <div class="grid" id="doaList" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
+  </section>
+
+  <section id="kuis">
+    <h2>Kuis kilat</h2>
+    <p class="sub">Enam soal ringan untuk melatih ingatan.</p>
+    <div class="glass card" id="kuisBox"></div>
+  </section>
+
+  <section id="timer">
+    <h2>Timer belajar</h2>
+    <p class="sub">Fokus belajar tanpa gangguan, lalu istirahat sebentar.</p>
+    <div class="glass card pick">
+      <div class="pilih" id="waktu">25:00</div>
+      <div class="row2" id="durasi">
+        <button class="btn" type="button" data-m="10">10 menit</button>
+        <button class="btn" type="button" data-m="15">15 menit</button>
+        <button class="btn" type="button" data-m="25">25 menit</button>
+      </div>
+      <div class="row2">
+        <button class="btn" id="mulai" type="button">Mulai</button>
+        <button class="btn" id="ulangWaktu" type="button">Atur ulang</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="motto"><p id="motto"></p><button class="btn" id="lain" type="button">Kutipan lain</button></div>
+  <div class="glass credit">
+    <small>Dibuat oleh</small>
+    <strong>Anak yang dipandang remeh di bangku paling belakang</strong>
+    <p>“Kubuktikan, anak yang sering terlambat dan banyak poin akan sukses di masa depan.”</p>
+  </div>
+  <footer id="foot"></footer>
+</main>
+
+<script>
+/* ===== Ubah data kelas di sini ===== */
+const DATA = {
+  sekolah: "SD Islam Almaarif 01",
+  wali: "Bu Nirma",
+  motto: "Rapi dalam bekerja, ramah dalam bersikap.",
+  jadwal: {
+    Senin:["Pembiasaan","Upacara","Bahasa Indonesia","Bahasa Indonesia","Bahasa Indonesia","Istirahat","Fikih","Fikih","IPAS","IPAS"],
+    Selasa:["Pembiasaan","Pendidikan Pancasila","Pendidikan Pancasila","Bahasa Inggris","Bahasa Inggris","Istirahat","Matematika","Matematika","Bahasa Indonesia","Bahasa Indonesia"],
+    Rabu:["Pembiasaan","Bahasa Jawa","Bahasa Jawa","Matematika","Matematika","Istirahat","PAI","PAI","IPAS","IPAS"],
+    Kamis:["Pembiasaan","Pendidikan Pancasila","Pendidikan Pancasila","PJOK","PJOK","Istirahat","Qur’an Hadits","Qur’an Hadits","Seni Rupa","Seni Rupa"],
+    Jumat:["Pembiasaan","Bahasa Indonesia","Bahasa Indonesia","Bahasa Indonesia","Aswaja","Istirahat","Akidah Akhlak","Akidah Akhlak"],
+    Sabtu:["Pembiasaan","Matematika","Matematika","IPAS","IPAS","Istirahat","Bahasa Arab","Bahasa Arab","SKI","SKI"]
+  },
+  pengurus:[["Ketua kelas","Sahla"],["Wakil ketua","Ilham"],["Sekretaris","Alila"],["Bendahara","Darla dan Laili"]],
+  tertib:["Datang tepat waktu dan mengucap salam saat masuk kelas.","Menjaga kebersihan dan kerapian kelas bersama-sama.","Mendengarkan guru dan teman yang sedang berbicara.","Meminjam barang dengan izin dan mengembalikannya utuh.","Berkata sopan dan tidak mengejek teman.","Mengerjakan tugas sendiri dengan jujur."],
+  mutiara:["Belajar hari ini, bermanfaat untuk esok.","Teman yang baik membuat kelas terasa seperti rumah.","Sedikit demi sedikit, lama-lama menjadi bukit.","Kejujuran lebih berharga daripada nilai sempurna."],
+  doa:[
+    {n:"Doa sebelum belajar",ar:"رَضِيتُ بِاللهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا وَرَسُولًا، رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا",id:"Aku ridha Allah sebagai Tuhanku, Islam sebagai agamaku, dan Nabi Muhammad sebagai nabi dan rasul. Ya Tuhanku, tambahkanlah ilmuku dan berilah aku kefahaman."},
+    {n:"Doa sebelum makan",ar:"اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ",id:"Ya Allah, berkahilah rezeki yang Engkau berikan kepada kami dan peliharalah kami dari azab neraka."}
+  ],
+  kuis:[
+    {q:"Berapa hasil 12 × 15?",o:["150","170","180","190"],a:2},
+    {q:"Planet yang paling dekat dengan Matahari adalah…",o:["Merkurius","Venus","Bumi","Mars"],a:0},
+    {q:"Berapa hasil 3/4 + 1/4?",o:["3/8","4/8","1","2"],a:2},
+    {q:"Tumbuhan membuat makanan dengan bantuan cahaya matahari melalui proses…",o:["Respirasi","Fotosintesis","Evaporasi","Transpirasi"],a:1},
+    {q:"Bunyi sila pertama Pancasila adalah…",o:["Kemanusiaan yang adil dan beradab","Persatuan Indonesia","Ketuhanan Yang Maha Esa","Keadilan sosial"],a:2},
+    {q:"Rukun Islam ada berapa?",o:["4","5","6","7"],a:1}
+  ]
+};
+/* ==================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("sekolah").textContent=DATA.sekolah+" · Wali kelas: "+DATA.wali;
+const quotes=[DATA.motto,...DATA.mutiara];let qn=0;
+const showQuote=()=>{$("motto").textContent="“"+quotes[qn]+"”"};
+showQuote();
+$("lain").addEventListener("click",()=>{qn=(qn+1)%quotes.length;showQuote()});
+$("foot").textContent=DATA.sekolah;
+
+$("roles").innerHTML=DATA.pengurus.map(r=>`<div class="glass role"><small>${esc(r[0])}</small><strong>${esc(r[1])}</strong></div>`).join("");
+$("tertibList").innerHTML=DATA.tertib.map((t,i)=>`<article class="glass card"><time>Aturan ${i+1}</time><p style="color:var(--ink)">${esc(t)}</p></article>`).join("");
+
+const days=Object.keys(DATA.jadwal);
+const hari=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"][new Date().getDay()];
+let active=days.includes(hari)?hari:days[0];
+function renderJadwal(){
+  $("tabs").innerHTML=days.map(d=>`<button type="button" role="tab" aria-selected="${d===active}" data-d="${d}">${d}</button>`).join("");
+  let n=0;
+  $("sched").innerHTML=DATA.jadwal[active].map(x=>{
+    if(["Pembiasaan","Upacara","Istirahat"].includes(x))return `<div class="row sp"><span>${x}</span></div>`;
+    n++;return `<div class="row"><b>Jam ke-${n}</b><span>${esc(x)}</span></div>`;
+  }).join("");
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){active=b.dataset.d;renderJadwal()}});
+renderJadwal();
+
+/* Doa */
+$("doaList").innerHTML=DATA.doa.map(d=>`<article class="glass card"><time>${esc(d.n)}</time><div class="ar" lang="ar" dir="rtl">${d.ar}</div><p>${esc(d.id)}</p></article>`).join("");
+
+/* Persiapan besok */
+(function(){
+  const names=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  const t=names[(new Date().getDay()+1)%7],j=DATA.jadwal[t];
+  if(!j){$("besok").innerHTML=`<time>Besok · ${t}</time><h3>Libur</h3><p>Tidak ada pelajaran. Selamat beristirahat!</p>`;return}
+  const m=[...new Set(j.filter(x=>!["Pembiasaan","Upacara","Istirahat"].includes(x)))];
+  $("besok").innerHTML=`<time>Persiapan besok · ${t}</time><h3>Jangan lupa bawa bukunya</h3><p>${m.map(esc).join(", ")}.</p>`;
+})();
+
+/* Kuis */
+let qi=0,score=0,locked=false;
+function renderQ(){
+  const box=$("kuisBox");locked=false;
+  if(qi>=DATA.kuis.length){
+    const all=score===DATA.kuis.length;
+    box.innerHTML=`<h3>Skor kamu ${score} dari ${DATA.kuis.length}</h3><p>${all?"Sempurna! Hebat sekali.":"Bagus! Coba lagi untuk skor yang lebih tinggi."}</p><button class="btn" id="ulang" type="button">Main lagi</button>`;
+    $("ulang").onclick=()=>{qi=0;score=0;renderQ()};return;
+  }
+  const k=DATA.kuis[qi];
+  box.innerHTML=`<span class="cnt">Soal ${qi+1} dari ${DATA.kuis.length}</span><h3>${esc(k.q)}</h3>`+k.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join("");
+}
+$("kuisBox").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b||locked)return;locked=true;
+  const k=DATA.kuis[qi],btns=$("kuisBox").querySelectorAll(".opt");
+  if(+b.dataset.i===k.a){score++}else{b.classList.add("no")}
+  btns[k.a].classList.add("ok");
+  setTimeout(()=>{qi++;renderQ()},1100);
+});
+renderQ();
+
+/* Timer belajar */
+let dur=25,sisa=25*60,tm=null;
+const w=$("waktu"),fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function setMenit(m){clearInterval(tm);tm=null;dur=m;sisa=m*60;w.classList.remove("done");w.textContent=fmt(sisa);$("mulai").textContent="Mulai"}
+$("durasi").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMenit(+b.dataset.m)});
+$("ulangWaktu").addEventListener("click",()=>setMenit(dur));
+$("mulai").addEventListener("click",()=>{
+  if(tm){clearInterval(tm);tm=null;$("mulai").textContent="Lanjut";return}
+  if(sisa<=0)setMenit(dur);
+  $("mulai").textContent="Jeda";
+  tm=setInterval(()=>{
+    sisa--;w.textContent=fmt(sisa);
+    if(sisa<=0){clearInterval(tm);tm=null;w.classList.add("done");w.textContent="Selesai!";$("mulai").textContent="Mulai";try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}}
+  },1000);
+});
+
+/* Kilau kaca mengikuti sentuhan atau kursor */
+const lens=$("lens");
+lens.addEventListener("pointermove",e=>{const r=lens.getBoundingClientRect();lens.style.setProperty("--mx",(e.clientX-r.left)+"px");lens.style.setProperty("--my",(e.clientY-r.top)+"px")});
+
+/* Tema */
+$("tema").addEventListener("click",()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme=dark?"light":"dark";
+});
+</script>
+</body>
+</html>
